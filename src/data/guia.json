@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Favoritos",
+    "hook": "useState",
+    "slide": 14,
+    "notes": [
+      "Aquí guardamos el número de favoritos. De momento tenemos 0.",
+      "¿Qué vale n si tenemos 5 favoritos? Pues 5. Al sumarle uno, pasamos a tener 6.",
+      "Fijaos que ponemos sumar sin paréntesis. Queremos que se ejecute cuando pulsemos el botón."
+    ],
+    "test": "Repite la línea setTotal(n => n + 1) dos veces seguidas. Ahora cada clic sumará 2.",
+    "title": "Contar favoritos"
+  },
+  {
+    "name": "Saludo",
+    "hook": "useState",
+    "slide": 16,
+    "notes": [
+      "Inicialmente dejamos el nombre vacío.",
+      "¿Cómo sabemos lo que ha escrito el usuario? Con e.target.value obtenemos todo el contenido del campo.",
+      "Probad a borrar el nombre. Al quedarse vacío, el operador OR hace que aparezca «visitante»."
+    ],
+    "test": "Borra el nombre y verás que automáticamente vuelve a decir “Hola, visitante”.",
+    "title": "Saludar al escribir"
+  },
+  {
+    "name": "Proyectos",
+    "hook": "useState",
+    "slide": 18,
+    "notes": [
+      "De entrada dejamos los proyectos ocultos. Por eso ponemos false.",
+      "¿Qué hacemos con !v? Si estaba abierto, lo cerramos y, si estaba cerrado, lo abrimos.",
+      "Fijaos en que utilizamos el mismo estado para cambiar el texto del botón y para mostrar u ocultar «Agenda»."
+    ],
+    "test": "Pulsa dos veces. Fíjate en que React oculta el párrafo solo al cambiar el interruptor a false.",
+    "title": "Mostrar proyectos"
+  },
+  {
+    "name": "Cesta",
+    "hook": "useState",
+    "slide": 20,
+    "notes": [
+      "Vamos a suponer que tenemos dos productos en la cesta.",
+      "¿Hace falta otro estado para el precio? Si cada unidad cuesta 5 €, con multiplicar n por 5 ya tenemos el total.",
+      "Al llegar a cero deshabilitamos Restar. Además, Math.max evita que la cantidad sea negativa."
+    ],
+    "test": "Cambia el 5 por un 8 en el código. Al abrirlo de nuevo, el total inicial debe ser 16 €.",
+    "title": "Calcular una cesta"
+  },
+  {
+    "name": "Partida",
+    "hook": "useReducer",
+    "slide": 22,
+    "notes": [
+      "Aquí le pasamos las vidas que nos quedan y lo que ha ocurrido en la partida.",
+      "Empezamos con 3 vidas. Cuando pulsemos Fallar, React llamará a reglas con las vidas actuales y la acción «fallo».",
+      "¿Qué aparece cuando nos quedamos sin vidas? Como el valor es 0, veremos «Fin»."
+    ],
+    "test": "Pulsa Fallar tres veces. Comprueba que una cuarta pulsación mantiene Fin y que Reiniciar devuelve las tres vidas.",
+    "title": "Gestionar las vidas"
+  },
+  {
+    "name": "Conexion",
+    "hook": "useSyncExternalStore",
+    "slide": 24,
+    "notes": [
+      "¿De dónde sale avisar? Nos la pasa React. El navegador la llama tanto si perdemos la conexión como si la recuperamos.",
+      "¿Por qué hacemos dos removeEventListener? Porque antes hemos registrado dos eventos y tenemos que quitar los dos.",
+      "Cuando le avisamos, React vuelve a consultar navigator.onLine. Ojo, podemos estar conectados a una red y no tener Internet."
+    ],
+    "test": "En el navegador (F12 > Red), activa el modo «Sin conexión» y luego vuelve a normal para verlo cambiar.",
+    "title": "Detectar la red"
+  },
+  {
+    "name": "Pestana",
+    "hook": "useEffect",
+    "slide": 26,
+    "notes": [
+      "Aquí vamos a contar cuántas veces pulsamos Nuevo mensaje.",
+      "Antes de cambiar el título de la pestaña, guardamos el que teníamos.",
+      "¿Para qué lo guardamos? Para recuperarlo al salir del ejemplo. Esta limpieza también se ejecuta antes de repetir el efecto al cambiar n."
+    ],
+    "test": "Cambia a otro ejemplo y mira cómo la pestaña recupera su título original gracias a la limpieza (return).",
+    "title": "Cambiar la pestaña"
+  },
+  {
+    "name": "Reloj",
+    "hook": "useEffect",
+    "slide": 28,
+    "notes": [
+      "Vamos a empezar a contar desde cero.",
+      "Aunque escribamos setInterval aquí dentro, es el navegador el que llama a la función aproximadamente cada segundo.",
+      "¿Para qué nos hacía falta el id? Para indicarle a clearInterval qué temporizador tiene que parar cuando salgamos."
+    ],
+    "test": "Espera 3 segundos, cambia a otro ejemplo y vuelve. Verás que la cuenta empieza de cero otra vez.",
+    "title": "Medir el tiempo"
+  },
+  {
+    "name": "Medida",
+    "hook": "useLayoutEffect",
+    "slide": 30,
+    "notes": [
+      "Con ref accedemos al botón. En largo guardamos si mostramos el texto largo y en ancho guardamos lo que mide.",
+      "Aquí el botón ya tiene el texto nuevo. Lo medimos antes de que el navegador lo muestre en pantalla.",
+      "Pulsad el botón y fijaos en los píxeles. Cada vez que cambia largo volvemos a medirlo."
+    ],
+    "test": "Pulsa el botón para alternar el texto y compara los dos anchos. Nota: si solo quieres alinear cosas, usa CSS primero.",
+    "title": "Medir un botón"
+  },
+  {
+    "name": "Estilo",
+    "hook": "useInsertionEffect",
+    "slide": 32,
+    "notes": [
+      "Vamos a añadir una regla CSS antes de que se ejecuten los efectos de diseño. Normalmente esto lo hacen las librerías de estilos.",
+      "Creamos la etiqueta style, escribimos la regla y la añadimos al head de la página.",
+      "¿Qué pasa cuando salimos del ejemplo? Quitamos la etiqueta que acabamos de crear."
+    ],
+    "test": "Abre el inspector HTML (en <head>), busca la regla .aviso y cambia de ejemplo: verás que desaparece.",
+    "title": "Insertar estilos"
+  },
+  {
+    "name": "Foco",
+    "hook": "useRef",
+    "slide": 34,
+    "notes": [
+      "¿Por qué ponemos null? Porque en este momento todavía no tenemos el cuadro de texto.",
+      "Con focus colocamos el cursor en el campo. El ?. evita que intentemos hacerlo si todavía no tenemos el elemento.",
+      "Pulsad Buscar y escribid directamente, sin hacer clic en el cuadro de texto."
+    ],
+    "test": "Pulsa «Buscar» y teclea «Agenda» sin hacer clic en la caja. Verás que el texto entra allí.",
+    "title": "Enfocar un campo"
+  },
+  {
+    "name": "Registro",
+    "hook": "useRef",
+    "slide": 36,
+    "notes": [
+      "Fijaos que guardamos dos cosas distintas. Una es el número de visitas y otra es lo que vimos la última vez que consultamos.",
+      "Pulsad tres veces Registrar. ¿Por qué sigue apareciendo un 0? Hemos cambiado la referencia, pero dato sigue valiendo 0.",
+      "Ahora pulsad Consultar. Copiamos las visitas al estado y ya vemos el 3 en pantalla."
+    ],
+    "test": "Pulsa «Registrar» 3 veces, luego «Consultar», y registra 1 más. Verás que la pantalla sigue en 3 hasta que consultes.",
+    "title": "Registrar visitas"
+  },
+  {
+    "name": "Editor",
+    "hook": "useImperativeHandle",
+    "slide": 38,
+    "notes": [
+      "Aquí tenemos dos referencias. La que recibimos del padre y la que utilizamos dentro de Campo para acceder al input.",
+      "¿Qué queremos que pueda hacer el padre? Seleccionar el cupón. Para eso le dejamos utilizar el método seleccionar.",
+      "Fijaos en que desde Editor llamamos a seleccionar. Es Campo quien se encarga de poner el foco y marcar el texto."
+    ],
+    "test": "Pulsa «Seleccionar cupón» y copia con Ctrl+C. Muy útil para códigos de descuento o enlaces. (En React 18 hacía falta forwardRef).",
+    "title": "Seleccionar un cupón"
+  },
+  {
+    "name": "Notas",
+    "hook": "useMemo",
+    "slide": 40,
+    "notes": [
+      "Tenemos tres notas. Antes de ejecutar el ejemplo, ¿cuántos han aprobado?",
+      "Con filter nos quedamos con el 6 y el 9. Con length contamos cuántas notas nos han quedado.",
+      "Si solo cambiamos el color, ¿para qué vamos a contar otra vez los aprobados? Como notas sigue siendo el mismo array, React puede reutilizar el resultado."
+    ],
+    "test": "Cambia el 4 por un 7 en el código y guarda. Ahora habrá 3 aprobados. Luego prueba a cambiar el color.",
+    "title": "Contar aprobados"
+  },
+  {
+    "name": "Contador",
+    "hook": "useCallback",
+    "slide": 42,
+    "notes": [
+      "Fijaos en qué recibe Boton. Solo le pasamos la función sumar.",
+      "Como utilizamos x para obtener el valor anterior, no necesitamos leer n dentro de sumar. Por eso podemos dejar el array vacío.",
+      "Al pulsar, cambia el total. Como le seguimos pasando la misma función al botón, memo puede evitar que se vuelva a renderizar."
+    ],
+    "test": "Pasa también el número n al Boton y muéstralo en su texto. Al cambiar n, el botón sí tendrá que redibujarse.",
+    "title": "Reutilizar una función"
+  },
+  {
+    "name": "Temas",
+    "hook": "useContext",
+    "slide": 44,
+    "notes": [
+      "Si no tenemos ningún proveedor por encima, ¿qué tema vamos a utilizar? El claro.",
+      "Aquí consultamos el valor del proveedor más cercano que tengamos por encima.",
+      "Fijaos que utilizamos dos veces Etiqueta. La primera queda fuera del proveedor y la segunda recibe «oscuro»."
+    ],
+    "test": "Mueve la primera <Etiqueta /> dentro de <Tema.Provider>. Ahora las dos mostrarán «oscuro».",
+    "title": "Compartir el tema"
+  },
+  {
+    "name": "Busqueda",
+    "hook": "useTransition",
+    "slide": 46,
+    "notes": [
+      "¿Por qué tenemos dos estados? Uno guarda lo que escribimos y el otro lo que utilizamos para filtrar la lista.",
+      "Primero actualizamos el campo. La función que pasamos a iniciar se ejecuta en ese momento, pero la actualización del filtro tiene menos prioridad.",
+      "Probad a escribir rápido. Si la lista se actualiza enseguida, puede que no os dé tiempo a ver el aviso."
+    ],
+    "test": "Escribe rápido palabras largas y bórralas. Si tu PC es muy rápido, quizá no llegues a ver el texto «Actualizando…».",
+    "title": "Buscar con prioridad"
+  },
+  {
+    "name": "Diferido",
+    "hook": "useDeferredValue",
+    "slide": 48,
+    "notes": [
+      "En el ejemplo anterior teníamos dos estados. Fijaos que aquí solo tenemos uno.",
+      "Mientras seguimos escribiendo, React puede mantener el filtro anterior hasta que tenga preparada la nueva lista.",
+      "¿Cómo sabemos si la lista va por detrás? Si texto y filtro son distintos, la mostramos con la mitad de opacidad."
+    ],
+    "test": "Escribe «zapa» y borra el texto. Compara la opacidad con el aviso del ejemplo anterior. El cambio puede ser muy breve.",
+    "title": "Diferir el filtro"
+  },
+  {
+    "name": "Diagnostico",
+    "hook": "useDebugValue",
+    "slide": 50,
+    "notes": [
+      "Aquí hemos creado nuestro propio hook para poder reutilizarlo en otros campos.",
+      "¿Dónde vamos a ver «Con texto» o «Vacío»? En React Developer Tools, al inspeccionar el hook en desarrollo.",
+      "Fijaos que aquí llamamos texto y editar a lo que antes habíamos llamado valor y cambiar."
+    ],
+    "test": "Abre React DevTools (pestaña Components) y elige Diagnostico. Borra el texto y verás que cambia a «Vacío».",
+    "title": "Inspeccionar un campo"
+  },
+  {
+    "name": "Formulario",
+    "hook": "useId",
+    "slide": 52,
+    "notes": [
+      "¿Y si pusiéramos el mismo id en los dos campos? Al pulsar la segunda etiqueta podríamos acabar en el primero.",
+      "Utilizamos el mismo valor en el htmlFor de la etiqueta y en el id de su campo.",
+      "Pulsad primero «Correo» y después «Confirmar correo». Aunque reutilizamos el componente, cada campo tiene su propio identificador."
+    ],
+    "test": "Haz clic en las dos etiquetas por turnos. Si miras el HTML, verás que cada «for» coincide con un «id» único.",
+    "title": "Vincular etiquetas"
+  }
+]

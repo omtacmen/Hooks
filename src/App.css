@@ -1,0 +1,35 @@
+/* Dejamos el menú a la vista mientras nos desplazamos por la página. */
+#root{display:grid;grid-template-columns:230px minmax(0,1fr)}
+aside,article{background:#121e35;color:#eef5ff}
+aside{height:100vh;position:sticky;top:0;padding:16px;display:flex;flex-direction:column}
+h2{margin:8px 10px 24px}h2 span,.nota{color:#7be0cd}
+nav{overflow:auto;scrollbar-width:thin}
+button,input{font:inherit}button{border:none;cursor:pointer;background:#2455be;color:white;border-radius:8px;padding:9px 14px}
+button:disabled{opacity:.48;cursor:default}
+button:hover:enabled{filter:brightness(1.16)}
+:focus-visible{outline:3px solid #ee943a;outline-offset:2px}
+nav button{display:flex;align-items:center;text-align:left;width:100%;gap:14px;background:none;padding:8px 10px}
+nav button:hover,nav [aria-current]{background:#263e63}
+small,em{display:block;color:#aac0df;font:13px/1.55 monospace}
+[aria-current] small{color:#7be0cd}
+main{padding:clamp(16px,3vw,54px);max-width:1600px;width:100%;margin:auto}
+header,footer,.barra{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:#586984;font-size:14px}h1{font-size:clamp(26px,3vw,44px);margin:24px 0 0;letter-spacing:-.04em}
+.meta{color:#126861;font-weight:600;margin:0 0 24px}
+/* Así podemos ver el código y probar el ejemplo al mismo tiempo. */
+.paneles{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(315px,1fr);gap:22px;align-items:start}
+article,.tarjeta,.reto{border-radius:14px;overflow:hidden}
+.barra{padding:14px 18px;font-size:14px;border-bottom:1px solid #8195b53d}
+.barra button{background:#eaf0ff;color:#25478a;padding:6px 10px}
+pre{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 Consolas,monospace}
+summary{cursor:pointer;padding:14px;color:#7be0cd}
+.tarjeta{background:white;border:1px solid #dfe5ee}
+.demo{padding:22px;overflow-wrap:anywhere}
+.demo input{max-width:100%;padding:8px;border:1px solid #8594ae;border-radius:6px;display:block;margin:6px 0}
+.demo button{margin:4px}
+.guia{padding:0 6px}ol{padding-left:22px}li{margin:7px 0}
+ol li::marker{font-weight:bold;color:#126861}
+.reto{background:#ddf4ed;padding:17px 20px;color:#10534e}.reto p{margin:5px 0 0}
+footer{margin-top:24px}
+@media(max-width:1050px){.paneles{grid-template-columns:100%}}
+@media(max-width:720px){#root{display:block}aside{height:auto;position:static}nav{display:flex}nav button{width:auto}h2{margin:0 0 8px}pre{font-size:13px}}
